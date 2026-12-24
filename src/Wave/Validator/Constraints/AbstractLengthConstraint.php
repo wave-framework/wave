@@ -62,7 +62,7 @@ abstract class AbstractLengthConstraint extends AbstractConstraint {
                 $this->count = $this->data;
                 break;
             default:
-                $this->count = (double) $this->data;
+                $this->count = (float) $this->data;
         }
     }
 

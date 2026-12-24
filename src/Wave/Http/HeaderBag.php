@@ -78,7 +78,7 @@ class HeaderBag implements \IteratorAggregate, \Countable {
      */
     public function get($key, $default = null, $first = true) {
 
-        $key = strtr(strtolower($key), '_', '-');
+        $key = strtr(strtolower((string) $key), '_', '-');
 
         if(!array_key_exists($key, $this->headers)) {
             if(null === $default) {
@@ -106,7 +106,7 @@ class HeaderBag implements \IteratorAggregate, \Countable {
      */
     public function set($key, $values, $replace = true) {
 
-        $key = strtr(strtolower($key), '_', '-');
+        $key = strtr(strtolower((string) $key), '_', '-');
 
         $values = array_values((array) $values);
 
@@ -127,7 +127,7 @@ class HeaderBag implements \IteratorAggregate, \Countable {
      * @api
      */
     public function has($key) {
-        return array_key_exists(strtr(strtolower($key), '_', '-'), $this->headers);
+        return array_key_exists(strtr(strtolower((string) $key), '_', '-'), $this->headers);
     }
 
     /**
@@ -152,7 +152,7 @@ class HeaderBag implements \IteratorAggregate, \Countable {
      * @api
      */
     public function remove($key) {
-        $key = strtr(strtolower($key), '_', '-');
+        $key = strtr(strtolower((string) $key), '_', '-');
 
         unset($this->headers[$key]);
     }

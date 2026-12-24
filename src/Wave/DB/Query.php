@@ -981,7 +981,10 @@ class Query {
      * @return string
      */
     private function getAlias() {
-        return '_' . $this->alias_counter++;
+        $alias = '_' . $this->alias_counter;
+        $this->alias_counter = str_increment($this->alias_counter);
+
+        return $alias;
     }
 
     /**

@@ -234,7 +234,7 @@ class Response {
     }
 
     public static function getMessageForCode($_status) {
-        if(array_key_exists($_status, static::$statusTexts)) {
+        if(array_key_exists((string) $_status, static::$statusTexts)) {
             return static::$statusTexts[$_status];
         }
         return '';
