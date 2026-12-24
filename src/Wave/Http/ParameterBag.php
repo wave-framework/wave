@@ -82,6 +82,7 @@ class ParameterBag implements \IteratorAggregate, \Countable {
      * @return mixed|null
      */
     public function get($path, $default = null, $deep = false) {
+        $path = (string) $path;
         if(!$deep || false === $pos = strpos($path, '[')) {
             return array_key_exists($path, $this->parameters) ? $this->parameters[$path] : $default;
         }
@@ -136,7 +137,7 @@ class ParameterBag implements \IteratorAggregate, \Countable {
      * @param mixed $value The value
      */
     public function set($key, $value) {
-        $this->parameters[$key] = $value;
+        $this->parameters[(string) $key] = $value;
     }
 
     /**
@@ -147,7 +148,7 @@ class ParameterBag implements \IteratorAggregate, \Countable {
      * @return Boolean true if the parameter exists, false otherwise
      */
     public function has($key) {
-        return array_key_exists($key, $this->parameters);
+        return array_key_exists((string) $key, $this->parameters);
     }
 
     /**
@@ -156,7 +157,7 @@ class ParameterBag implements \IteratorAggregate, \Countable {
      * @param string $key The key
      */
     public function remove($key) {
-        unset($this->parameters[$key]);
+        unset($this->parameters[(string) $key]);
     }
 
     /**
